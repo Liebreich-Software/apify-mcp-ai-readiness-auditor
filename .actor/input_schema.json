@@ -1,0 +1,64 @@
+{
+  "title": "AI/MCP Readiness Auditor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Domains / URLs to audit",
+      "type": "array",
+      "description": "Public HTTPS domains or URLs to audit, e.g. [\"https://example.com\"]. Bare domains are upgraded to https://. Private/loopback/link-local IPs, credentials, non-443 ports and internal hosts are hard-blocked (SSRF protection); robots disallows and bot-walled hosts are skipped cleanly and never billed.",
+      "editor": "stringList",
+      "default": ["https://example.com"],
+      "prefill": ["https://example.com"],
+      "items": { "type": "string" }
+    },
+    "maxConcurrency": {
+      "title": "Max parallel fetches (polite)",
+      "type": "integer",
+      "description": "Upper bound for concurrent domain audits. Default 5, hard cap 20. Requests use a polite identifying User-Agent and respect robots.txt crawl-delay.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20,
+      "editor": "number"
+    },
+    "timeoutSeconds": {
+      "title": "Per-fetch timeout (seconds)",
+      "type": "integer",
+      "description": "Strict per-request timeout. Default 10, hard cap 30.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 30,
+      "editor": "number"
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt",
+      "type": "boolean",
+      "description": "When enabled (default), checks /robots.txt (RFC 9309) before fetching each domain and honors Crawl-delay. Disallowed targets are skipped cleanly and never billed.",
+      "default": true
+    },
+    "maxTargets": {
+      "title": "Maximum domains per run",
+      "type": "integer",
+      "description": "Hard cap on urls processed in one run (duplicates removed first).",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 200,
+      "editor": "number"
+    },
+    "maxTotalChargeUsd": {
+      "title": "Maximum total PPE charge per run (USD, 0 = unlimited)",
+      "type": "number",
+      "description": "Local budget guard: stops fetching new billable domains once the estimated domain-audited charge ($0.05 each) would exceed this cap.",
+      "default": 0,
+      "minimum": 0,
+      "editor": "number"
+    },
+    "inlinePages": {
+      "title": "Inline pages to audit without network (tests/smoke)",
+      "type": "array",
+      "description": "Optional in-memory origins as [{url, files:{serverCard,llmsTxt,llmsFullTxt,securityTxt,robotsTxt,headers}}] where each file is {status,text,contentType}. Audited locally with no network calls and no billing. Useful for smoke tests.",
+      "editor": "json",
+      "default": []
+    }
+  }
+}

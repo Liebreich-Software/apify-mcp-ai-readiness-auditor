@@ -1,0 +1,20 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-mcp-ai-readiness-auditor",
+  "title": "AI/MCP Readiness & security.txt Auditor (llms.txt, robots)",
+  "description": "Audit any domain for AI/MCP readiness: MCP server-card.json, llms.txt/llms-full.txt, security.txt (RFC 9116), robots AI crawlers & security headers. Scores 0-100 + fixes. $0.05/domain.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
+  },
+  "defaultMemoryMbytes": 512,
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 2048,
+  "categories": ["DEVELOPER_TOOLS", "DATA_EXTRACTION"]
+}

@@ -1,0 +1,36 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "AI/MCP Readiness Auditor Key-Value Store",
+  "collections": {
+    "domainsCsv": {
+      "title": "Domain Audit CSV (CWE-1236 Safe)",
+      "description": "One row per domain, Excel UTF-8 BOM, OWASP formula-injection neutralized.",
+      "key": "DOMAIN_AUDIT.csv",
+      "contentTypes": ["text/csv"]
+    },
+    "recommendationsCsv": {
+      "title": "Per-Domain Recommendations CSV",
+      "description": "One row per actionable recommendation.",
+      "key": "RECOMMENDATIONS.csv",
+      "contentTypes": ["text/csv"]
+    },
+    "summary": {
+      "title": "Executive Audit Summary JSON",
+      "description": "Aggregate counts and PPE charge summary.",
+      "key": "AUDIT_SUMMARY.json",
+      "contentTypes": ["application/json"]
+    },
+    "htmlReport": {
+      "title": "Printable HTML Report",
+      "description": "Printable report with strict CSP and zero inline script.",
+      "key": "AUDIT_REPORT.html",
+      "contentTypes": ["text/html"]
+    },
+    "textReport": {
+      "title": "Plain Text Report",
+      "description": "Plain text audit summary for logs and CI.",
+      "key": "AUDIT_REPORT.txt",
+      "contentTypes": ["text/plain"]
+    }
+  }
+}

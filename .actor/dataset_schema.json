@@ -1,0 +1,47 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": ["target", "status", "auditedAt"],
+    "properties": {
+      "target": { "type": "string", "title": "Domain / URL" },
+      "finalUrl": { "type": ["string", "null"], "title": "Final URL" },
+      "status": { "type": "string", "title": "Status", "enum": ["AUDITED", "SSRF_BLOCKED", "INVALID_URL", "SKIPPED_ROBOTS", "BOT_WALL", "FETCH_ERROR", "BUDGET_SKIPPED", "DNS_ERROR", "PENDING"] },
+      "auditedAt": { "type": "string", "title": "Audited At (UTC)" },
+      "aiReadinessScore": { "type": ["integer", "null"], "title": "AI Readiness Score 0-100" },
+      "securityScore": { "type": ["integer", "null"], "title": "Security Score 0-100" },
+      "recommendationCount": { "type": "integer", "title": "Recommendations" },
+      "httpStatus": { "type": ["integer", "null"], "title": "HTTP Status" },
+      "robotsStatus": { "type": ["string", "null"], "title": "robots.txt Status" },
+      "billedEvent": { "type": ["string", "null"], "title": "Billed Event" },
+      "errorCode": { "type": ["string", "null"], "title": "Error Code" },
+      "errorMessage": { "type": ["string", "null"], "title": "Error Message" },
+      "checks": { "type": "object", "title": "Checks Detail" },
+      "recommendations": { "type": "array", "title": "Recommendations", "items": { "type": "string" } }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Domain Readiness Matrix",
+      "transformation": {
+        "fields": [
+          "target", "status", "aiReadinessScore", "securityScore", "recommendationCount",
+          "httpStatus", "billedEvent"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "target": { "label": "Domain / URL", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "aiReadinessScore": { "label": "AI Readiness", "format": "number" },
+          "securityScore": { "label": "Security", "format": "number" },
+          "recommendationCount": { "label": "Recommendations", "format": "number" },
+          "httpStatus": { "label": "HTTP", "format": "number" },
+          "billedEvent": { "label": "Billed Event", "format": "text" }
+        }
+      }
+    }
+  }
+}

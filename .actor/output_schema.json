@@ -1,0 +1,43 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "AI/MCP Readiness Auditor Output",
+  "description": "Per-domain dataset plus CSV exports, JSON executive summary, and printable HTML/text reports.",
+  "properties": {
+    "domains": {
+      "type": "string",
+      "title": "Audited Domains Dataset (JSON / CSV)",
+      "description": "Sorted overview table of every audited domain with aiReadinessScore, securityScore and recommendation counts.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "domainsCsv": {
+      "type": "string",
+      "title": "Domain Audit Matrix (CSV, CWE-1236 safe)",
+      "description": "One-row-per-domain Excel-ready UTF-8 BOM CSV with OWASP CWE-1236 formula-injection protection.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/DOMAIN_AUDIT.csv"
+    },
+    "recommendationsCsv": {
+      "type": "string",
+      "title": "Per-Domain Recommendations (CSV)",
+      "description": "One row per actionable recommendation with domain scores.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RECOMMENDATIONS.csv"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Executive Audit Summary (JSON)",
+      "description": "Aggregate counts and PPE billing summary.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/AUDIT_SUMMARY.json"
+    },
+    "htmlReport": {
+      "type": "string",
+      "title": "Printable Report (HTML, CSP-safe)",
+      "description": "Printable executive report with strict CSP and zero inline script.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/AUDIT_REPORT.html"
+    },
+    "textReport": {
+      "type": "string",
+      "title": "Plain Text Report",
+      "description": "Plain text audit summary.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/AUDIT_REPORT.txt"
+    }
+  }
+}
